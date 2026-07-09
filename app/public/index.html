@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Price Tracker</title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="stylesheets/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"> -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <main>
+    
+        <dialog id="dialog">
+            <div class="dialog__window">
+                <button class="dialog__btnClose"><i class="fa-solid fa-xmark"></i></button>
+    
+    
+                <form id="form__wrapper" class="form__wrapper">
+                    <div class="form__part-top">
+                        <div class="form__image"></div>
+                        <div class="form__main-fields">
+                            <input id="name" name="name" class="form__input-field" autofocus placeholder="Name" required>
+                            <div class="form__wrap-line form__secondary">
+                                <!-- <span>Article</span> -->
+                                <input id="article" name="article" class="form__input-field" placeholder="Article" required>
+                                <!-- <input id="category" name="category" class="form__input-field" placeholder="Сategory" required> -->
+
+                                <div class="custom-select">
+                                <select id="category" name="category">
+                                    <option value="" disabled selected>Сategory</option>
+                                    <option value="1">Еда</option>
+                                    <option value="2">Электроника</option>
+                                    <option value="3">Одежда</option>
+                                    <option value="4">Обувь</option>
+                                    <option value="5">Аксессуары</option>
+                                    <option value="6">Книги</option>
+                                    <option value="7">Игрушки</option>
+                                    <option value="8">Косметика</option>
+                                    <option value="9">Продукты</option>
+                                    <option value="10">Канцтовары</option>
+                                    <option value="11">Бытовая химия</option>
+                                    <option value="12">Другое</option>
+                                </select>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+    
+    
+                    <div class="form__part">
+                        <div class="form__wrap-line">
+                                <input id="quantity" name="quantity" type="number" step="1" class="form__input-field" placeholder="Quantity" required>
+                                
+                            <div class="custom-select">
+                                <select id="unit" name="unit">
+                                    <option value="" disabled selected>Unit</option>
+                                    <option value="шт">шт</option>
+                                    <option value="кг">кг</option>
+                                    <option value="г">г</option>
+                                    <option value="т">т</option>
+                                    <option value="л">л</option>
+                                    <option value="мл">мл</option>
+                                    <option value="м">м</option>
+                                    <option value="см">см</option>
+                                    <option value="мм">мм</option>
+                                    <option value="м²">м²</option>
+                                    <option value="м³">м³</option>
+                                </select>
+                            </div>
+    
+                        </div>
+                        <div class="form__wrap-line">
+                            <input id="purchase" name="purchase_price" type="number" step="0.01" class="form__input-field" placeholder="Purchase price" required>
+                        </div>
+                        <div class="form__wrap-line">
+                            <input id="sale" name="sale_price" type="number" step="0.01" class="form__input-field" placeholder="Sale price" required>
+                        </div>
+                    </div>
+    
+                    <div class="form__part">
+                        <div class="form__line-desc">
+                            <textarea id="description" name="description" rows="1" oninput="this.style.height = ''; this.style.height = this.scrollHeight + 'px';" class="form__input-description" placeholder="Description"></textarea>
+                             
+                        </div>
+                        <div class="form__buttons">
+                            <button id="form__reset" class="form__cancel" type="reset">Отмена</button>
+                            <button id="form__submit" class="form__submit" type="submit">Сохранить</button>
+                        </div>
+                    </div>
+                </form>
+    
+    
+            </div>
+        </dialog>
+    
+    
+        <aside>
+    
+        </aside>
+    
+        <div class="main-wrapper">
+            <div class="summary">
+                <div class="summary-card">
+                    <span class="summary-label">Всего:</span>
+                    <span class="summary-value">145</span>
+                </div>
+                <div class="summary-card">
+                    <span class="summary-label">В наличии:</span>
+                    <span class="summary-value">139</span>
+                </div>
+            </div>
+    
+            <div id="toolbar" class="toolbar">
+                <button class="btnAdd">
+                    <i class="btnAdd__icon fa-solid fa-plus"></i>
+                    <span class="btnAdd__text">Добавить</span>
+                </button>
+                <div class="search">
+                    <span class="placeholder">Поиск...</span>
+                    <span class="placeholder"><i class="fa-solid fa-magnifying-glass"></i></span>
+    
+                </div>
+            </div>
+    
+    
+    
+            <div class="tableWrapper">
+                <div class="tableHeader">
+                    <div class="cellContent center"> <input id="mainCheckbox" class="checkbox" type="checkbox"> </div>
+                    <div class="cellContent center index"> # </div>
+                    <div class="cellContent center article"> Article </div>
+                    <div class="cellContent left name"> Name </div>
+                    <div class="cellContent left category"> Category </div>
+                    <div class="cellContent right purchase"> Purchase</div>
+                    <div class="cellContent right sale"> Sale price</div>
+                    <div class="cellContent right quantity"> Quantity</div>
+                    <div class="cellContent center unit"> Unit </div>
+                    <div class="cellContent right btnEdit"></div>
+                    <div class="cellContent center btnActions"></div>
+                </div>
+                <div id="tableBody" class="tableBody"></div>
+            </div>
+        </div>
+    
+        <aside>
+    
+        </aside>
+    
+        <div id="toast-container" class="toast-container"></div>
+    </main>
+
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+    
+    <script type="module" src="/javascripts/script.js"></script>
+</body>
+
+</html>
